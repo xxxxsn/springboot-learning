@@ -1,0 +1,22 @@
+server:
+  port: 8436
+
+spring:
+  application:
+    name: springboot-distributed-lock-zk
+
+zk:
+  lock:
+    # embedded：进程内 Curator TestingServer，不需要单独起 ZooKeeper
+    # external：连接 connect-string，本进程不再内嵌服务器
+    mode: embedded
+    connect-string: 127.0.0.1:2181
+    session-timeout-ms: 40000
+    connection-timeout-ms: 15000
+    base-path: /locks
+
+logging:
+  level:
+    com.xiesn.springboot.zklock: INFO
+    org.apache.curator: WARN
+    org.apache.zookeeper: WARN
