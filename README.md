@@ -31,6 +31,8 @@ Spring Boot 3 + Java 21 企业技术百科（可运行案例库）。
 | 28 | `springboot-web-resolver` | 8028 | 已完成 | `@CurrentUser` 参数解析；`@ApiResult` 返回值包装 |
 | 29 | `springboot-web-cors` | 8029 | 已完成 | 全局白名单、`@CrossOrigin` 并集、预检与凭证 |
 | 31 | `springboot-web-i18n` | 8031 | 已完成 | 错误响应返回 i18n key；MessageSource 按请求语言对照 |
+| 119 | `springboot-mq-rabbitmq` | 8119 | 已完成 | 五种模式、direct/fanout/topic/headers、默认交换机 |
+| 120 | `springboot-mq-rabbitmq-advanced` | 8120 | 已完成 | 确认、死信、TTL/插件延迟、消费幂等 |
 
 其余域 01（1–22）多为**骨架占位**，见 [`docs/索引.md`](docs/索引.md)。
 
@@ -75,6 +77,8 @@ mvn -pl springboot-maven-multimodule/demo-web -am spring-boot:run
 # resolver   → http://localhost:8028/api/resolver/me
 # cors        → http://localhost:8029/api/cors/overview
 # i18n        → http://localhost:8031/api/i18n/login
+# rabbitmq   → http://localhost:8119/api/rabbitmq/overview（需本机 RabbitMQ :5672）
+# rabbitmq-advanced → http://localhost:8120/api/rabbitmq-advanced/overview
 ```
 
 Jasypt 教学默认主密钥：`springboot-learning-demo`（可用环境变量 `JASYPT_ENCRYPTOR_PASSWORD` 覆盖）。
@@ -82,7 +86,7 @@ Jasypt 教学默认主密钥：`springboot-learning-demo`（可用环境变量 `
 ## 构建
 
 ```bash
-mvn -pl springboot-common,springboot-hello,springboot-java21-features,springboot-maven-multimodule,springboot-lombok-hutool,springboot-profiles,springboot-jasypt,springboot-lifecycle,springboot-spi-plugin,springboot-docker-compose,springboot-logback,springboot-log4j2,springboot-web-restful,springboot-web-validation,springboot-web-exception,springboot-web-jackson,springboot-web-interceptor,springboot-web-resolver,springboot-web-cors,springboot-web-i18n -am package
+mvn -pl springboot-common,springboot-hello,springboot-java21-features,springboot-maven-multimodule,springboot-lombok-hutool,springboot-profiles,springboot-jasypt,springboot-lifecycle,springboot-spi-plugin,springboot-docker-compose,springboot-logback,springboot-log4j2,springboot-web-restful,springboot-web-validation,springboot-web-exception,springboot-web-jackson,springboot-web-interceptor,springboot-web-resolver,springboot-web-cors,springboot-web-i18n,springboot-mq-rabbitmq,springboot-mq-rabbitmq-advanced -am package
 ```
 
 

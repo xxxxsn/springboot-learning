@@ -52,6 +52,9 @@
         <module>springboot-web-resolver</module>
         <module>springboot-web-cors</module>
         <module>springboot-web-i18n</module>
+        <!-- 域 06 · 消息队列与异步（119–135） -->
+        <module>springboot-mq-rabbitmq</module>
+        <module>springboot-mq-rabbitmq-advanced</module>
     </modules>
 
     <properties>

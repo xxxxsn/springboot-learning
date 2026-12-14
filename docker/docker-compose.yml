@@ -22,5 +22,19 @@ services:
     ports:
       - "6379:6379"
 
+  # 官方镜像不含 rabbitmq_delayed_message_exchange。
+  # #120 的插件延迟需要按 broker 版本另装插件；TTL+死信延迟不依赖插件。
+  # guest 默认只允许容器内 loopback，端口映射进来必须清空 loopback_users。
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    profiles: ["rabbitmq"]
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+      RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS: -rabbit loopback_users []
+
 volumes:
   mysql_data:
