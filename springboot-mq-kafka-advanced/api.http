@@ -1,0 +1,29 @@
+### 总览
+GET http://localhost:8122/api/kafka-advanced/overview
+
+### 幂等生产者：两次 send 都留下
+POST http://localhost:8122/api/kafka-advanced/idempotence/two-sends
+
+### 幂等配置：acks=1 或 in-flight>5 不能启动
+POST http://localhost:8122/api/kafka-advanced/idempotence/config-guard
+
+### 同一 key 的分区内顺序
+POST http://localhost:8122/api/kafka-advanced/order/same-key
+
+### 乱序只在「关幂等 + in-flight>1 + retries>0」这个窗口
+POST http://localhost:8122/api/kafka-advanced/order/inflight-condition
+
+### 事务：提交可见，中止对 read_committed 不可见
+POST http://localhost:8122/api/kafka-advanced/transactions/visibility
+
+### KafkaTemplate.executeInTransaction
+POST http://localhost:8122/api/kafka-advanced/transactions/spring-template
+
+### EOS：消费 offset 和下游消息一起提交
+POST http://localhost:8122/api/kafka-advanced/eos/commit
+
+### EOS：一起回滚；不 seek 的原消费者自己读不到
+POST http://localhost:8122/api/kafka-advanced/eos/abort
+
+### 消费端业务幂等（内存，重启即丢）
+POST http://localhost:8122/api/kafka-advanced/idempotence/consumer-memory

@@ -1,0 +1,24 @@
+server:
+  port: 8121
+
+spring:
+  application:
+    name: springboot-mq-kafka
+  kafka:
+    # 手动学习时连 docker compose --profile kafka 的宿主机端口。
+    # 测试由 @EmbeddedKafka 改写该地址，不依赖本机 9092 已经启动。
+    bootstrap-servers: localhost:9092
+    consumer:
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+
+logging:
+  level:
+    com.xiesn.springboot.mq.kafka: INFO
+    org.apache.kafka: WARN

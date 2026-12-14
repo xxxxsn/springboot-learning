@@ -1,0 +1,10 @@
+spring:
+  main:
+    banner-mode: off
+
+logging:
+  level:
+    root: WARN
+    com.xiesn.springboot.mq.kafka.advanced: INFO
+    org.apache.kafka: WARN
+    org.springframework.kafka: WARN

@@ -1,5 +1,8 @@
 # 多模块共享中间件（手动按 profile 启动）
 # 示例：docker compose --profile mysql --profile redis up -d
+# Kafka：docker compose --profile kafka up -d
+#   镜像 apache/kafka:3.9.2，与 Spring Boot 3.5.16 管理的 kafka-clients 3.9.2 对齐。
+#   单节点 KRaft，事务日志副本因子必须为 1，否则事务生产者会一直等 ISR。
 #
 # 若要体验「应用启动时自动 compose up + Service Connection」，
 # 请看模块 #17 springboot-docker-compose（模块内 compose.yaml + spring-boot-docker-compose）
@@ -21,6 +24,30 @@ services:
     profiles: ["redis"]
     ports:
       - "6379:6379"
+
+  # 官方 apache/kafka 3.9.2 单节点 KRaft（无 ZooKeeper）。
+  # 宿主机连 localhost:9092；容器内 broker 之间走 PLAINTEXT://kafka:19092。
+  kafka:
+    image: apache/kafka:3.9.2
+    profiles: ["kafka"]
+    hostname: kafka
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: CONTROLLER://:29093,PLAINTEXT_HOST://:9092,PLAINTEXT://:19092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT_HOST://localhost:9092,PLAINTEXT://kafka:19092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:29093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_LOG_DIRS: /tmp/kraft-combined-logs
+      CLUSTER_ID: 4L6g3nShT-eMCtK--X86sw
 
 volumes:
   mysql_data:
