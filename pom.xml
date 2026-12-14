@@ -52,6 +52,9 @@
         <module>springboot-web-resolver</module>
         <module>springboot-web-cors</module>
         <module>springboot-web-i18n</module>
+        <!-- 域 06 · 消息队列（本分支只落地 Kafka #121 / #122） -->
+        <module>springboot-mq-kafka</module>
+        <module>springboot-mq-kafka-advanced</module>
     </modules>
 
     <properties>

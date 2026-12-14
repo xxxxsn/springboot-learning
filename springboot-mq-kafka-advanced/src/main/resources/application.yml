@@ -1,0 +1,27 @@
+server:
+  port: 8122
+
+spring:
+  application:
+    name: springboot-mq-kafka-advanced
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      # 有前缀时 Boot 会建 KafkaTransactionManager，KafkaTemplate 的发送必须处于事务里。
+      # 案例里的原始 KafkaProducer 自己带 transactional.id，不走这个前缀。
+      transaction-id-prefix: kafka-adv-
+      acks: all
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+    consumer:
+      group-id: kafka-adv
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      isolation-level: read_committed
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+logging:
+  level:
+    com.xiesn.springboot.mq.kafka.advanced: INFO
+    org.apache.kafka: WARN

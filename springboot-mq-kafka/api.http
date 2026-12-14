@@ -1,0 +1,38 @@
+### 总览（含 broker 是否可达）
+GET http://localhost:8121/api/kafka/overview
+
+### 相同 key 进同一分区；显式分区覆盖 key
+POST http://localhost:8121/api/kafka/partitions/same-key
+
+### 无 key：大 batch 粘住，batch.size=1 才换分区
+POST http://localhost:8121/api/kafka/partitions/no-key
+
+### 同一消费组分摊分区
+POST http://localhost:8121/api/kafka/groups/share
+
+### 不同消费组各自收到全量
+POST http://localhost:8121/api/kafka/groups/broadcast
+
+### 消费者比分区多，多出来的人空闲
+POST http://localhost:8121/api/kafka/groups/idle
+
+### 第二个消费者加入后的 rebalance
+POST http://localhost:8121/api/kafka/groups/rebalance
+
+### 处理失败且不提交，下一次整批重读
+POST http://localhost:8121/api/kafka/offsets/redeliver
+
+### 只提交第一条之后的位置，从第二条接着读
+POST http://localhost:8121/api/kafka/offsets/partial-commit
+
+### 全部提交后旧消息被跳过
+POST http://localhost:8121/api/kafka/offsets/commit-skip
+
+### 自动提交在业务失败时仍然把 position 提交掉
+POST http://localhost:8121/api/kafka/offsets/auto-commit
+
+### poll 间隔超限，commitSync 抛 CommitFailedException
+POST http://localhost:8121/api/kafka/offsets/commit-failed
+
+### seek 到指定 offset，以及 seekToBeginning 重放
+POST http://localhost:8121/api/kafka/offsets/seek
