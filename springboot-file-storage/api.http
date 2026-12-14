@@ -1,0 +1,32 @@
+### 总览：启用了哪些平台，哪些只写在注释里
+GET http://localhost:8167/api/storage/overview
+
+### 默认平台 local-plus-1
+POST http://localhost:8167/api/storage/upload
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="note.txt"
+Content-Type: text/plain
+
+hello storage
+--WebAppBoundary--
+
+### 指定平台、目录和保存名。path 要以 / 结尾
+POST http://localhost:8167/api/storage/upload?platform=local-1&path=demo/&saveFilename=same.txt
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="same.txt"
+Content-Type: text/plain
+
+BBB
+--WebAppBoundary--
+
+### 按上传响应里的 url 下载、查询、删除
+GET http://localhost:8167/api/storage/download?url={{url}}
+GET http://localhost:8167/api/storage/exists?url={{url}}
+DELETE http://localhost:8167/api/storage?url={{url}}
+
+### local-plus 的直接访问：把上传 url 的 path 贴过来，例如 /file/local-plus/demo/xxx.txt
+GET http://localhost:8167/file/local-plus/demo/替换成实际文件名.txt

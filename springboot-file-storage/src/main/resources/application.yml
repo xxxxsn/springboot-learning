@@ -1,0 +1,65 @@
+server:
+  port: 8167
+
+spring:
+  application:
+    name: springboot-file-storage
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
+
+demo:
+  storage:
+    # 下面两处都要带结尾斜杠，和官方 local / local-plus 示例一致。
+    plus-root: data/file-storage/plus/
+    local-root: data/file-storage/local/
+
+# 字段名以 x-file-storage 2.3.0 快速入门为准。
+# local 的 base-path 就是磁盘目录；local-plus 把 storage-path 和 base-path 分开。
+dromara:
+  x-file-storage:
+    default-platform: local-plus-1
+    thumbnail-suffix: ".min.jpg"
+    local-plus:
+      - platform: local-plus-1
+        enable-storage: true
+        enable-access: true
+        # domain 以 / 结尾，并且和 path-patterns 对得上，否则 enable-access 的资源映射对不上 URL。
+        domain: "http://127.0.0.1:8167/file/"
+        base-path: local-plus/
+        path-patterns: /file/**
+        storage-path: ${demo.storage.plus-root}
+    local:
+      - platform: local-1
+        enable-storage: true
+        enable-access: true
+        domain: "http://127.0.0.1:8167/local-file/"
+        base-path: ${demo.storage.local-root}
+        path-patterns: /local-file/**
+
+# 多云配置形状（不启用，不连真实账号）。要切过去时：补上对应 SDK，enable-storage 改为 true，
+# 上传时 .setPlatform("minio-1") 或把 default-platform 改成它。
+# minio:
+#   - platform: minio-1
+#     enable-storage: false
+#     access-key: ??
+#     secret-key: ??
+#     end-point: http://127.0.0.1:9000
+#     bucket-name: learning-demo
+#     domain: http://127.0.0.1:9000/learning-demo/
+#     base-path: demo/
+# aliyun-oss:
+#   - platform: aliyun-oss-1
+#     enable-storage: false
+#     access-key: ??
+#     secret-key: ??
+#     end-point: oss-cn-shanghai.aliyuncs.com
+#     bucket-name: ??
+#     domain: https://??.oss-cn-shanghai.aliyuncs.com/
+#     base-path: demo/
+
+logging:
+  level:
+    com.xiesn.springboot.file.storage: INFO
+    org.dromara.x.file.storage: INFO

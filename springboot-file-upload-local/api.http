@@ -1,0 +1,46 @@
+### 总览（限额、白名单、案例清单）
+GET http://localhost:8165/api/files/overview
+
+### 普通上传
+POST http://localhost:8165/api/files
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="笔记.txt"
+Content-Type: text/plain
+
+hello local
+--WebAppBoundary--
+
+### 按哈希查询能否秒传（把 sha256 换成上传响应里的值）
+GET http://localhost:8165/api/files/instant?sha256=0000000000000000000000000000000000000000000000000000000000000000
+
+### 元数据 / 下载 / 删除（把 fileId 换成上传响应里的值）
+GET http://localhost:8165/api/files/{{fileId}}/meta
+GET http://localhost:8165/api/files/{{fileId}}
+DELETE http://localhost:8165/api/files/{{fileId}}
+
+### 初始化分片。totalChunks 必须等于 ceil(size / chunkSize)
+POST http://localhost:8165/api/files/chunks
+Content-Type: application/json
+
+{
+  "filename": "part.txt",
+  "size": 20,
+  "chunkSize": 8,
+  "totalChunks": 3,
+  "sha256": "把整文件的 SHA-256 小写十六进制填在这里，长度 64",
+  "contentType": "text/plain"
+}
+
+### 断点：看 missingChunks，不要默认从 0 重传
+GET http://localhost:8165/api/files/chunks/{{uploadId}}
+
+### 上传一片原始字节。序号可以乱序；同一序号再传会覆盖
+PUT http://localhost:8165/api/files/chunks/{{uploadId}}/0
+Content-Type: application/octet-stream
+
+01234567
+
+### 合并。缺片是 409；哈希不符时分片还在，重传后再合并
+POST http://localhost:8165/api/files/chunks/{{uploadId}}/merge

@@ -31,8 +31,11 @@ Spring Boot 3 + Java 21 企业技术百科（可运行案例库）。
 | 28 | `springboot-web-resolver` | 8028 | 已完成 | `@CurrentUser` 参数解析；`@ApiResult` 返回值包装 |
 | 29 | `springboot-web-cors` | 8029 | 已完成 | 全局白名单、`@CrossOrigin` 并集、预检与凭证 |
 | 31 | `springboot-web-i18n` | 8031 | 已完成 | 错误响应返回 i18n key；MessageSource 按请求语言对照 |
+| 165 | `springboot-file-upload-local` | 8165 | 已完成 | 本地上传：分片、断点、秒传，以及路径/类型/大小失败 |
+| 166 | `springboot-file-minio` | 8166 | 已完成 | MinIO SDK 上传下载删除、预签名；默认进程内 S3Proxy |
+| 167 | `springboot-file-storage` | 8167 | 已完成 | x-file-storage：local-plus 与 local，多平台配置对照 |
 
-其余域 01（1–22）多为**骨架占位**，见 [`docs/索引.md`](docs/索引.md)。
+其余域 01（1–22）多为**骨架占位**，见 [`docs/索引.md`](docs/索引.md)。#168 及之后未做。
 
 ## 结构
 
@@ -75,6 +78,9 @@ mvn -pl springboot-maven-multimodule/demo-web -am spring-boot:run
 # resolver   → http://localhost:8028/api/resolver/me
 # cors        → http://localhost:8029/api/cors/overview
 # i18n        → http://localhost:8031/api/i18n/login
+# upload      → http://localhost:8165/api/files/overview
+# minio       → http://localhost:8166/api/minio/overview
+# storage     → http://localhost:8167/api/storage/overview
 ```
 
 Jasypt 教学默认主密钥：`springboot-learning-demo`（可用环境变量 `JASYPT_ENCRYPTOR_PASSWORD` 覆盖）。
@@ -82,7 +88,7 @@ Jasypt 教学默认主密钥：`springboot-learning-demo`（可用环境变量 `
 ## 构建
 
 ```bash
-mvn -pl springboot-common,springboot-hello,springboot-java21-features,springboot-maven-multimodule,springboot-lombok-hutool,springboot-profiles,springboot-jasypt,springboot-lifecycle,springboot-spi-plugin,springboot-docker-compose,springboot-logback,springboot-log4j2,springboot-web-restful,springboot-web-validation,springboot-web-exception,springboot-web-jackson,springboot-web-interceptor,springboot-web-resolver,springboot-web-cors,springboot-web-i18n -am package
+mvn -pl springboot-common,springboot-hello,springboot-java21-features,springboot-maven-multimodule,springboot-lombok-hutool,springboot-profiles,springboot-jasypt,springboot-lifecycle,springboot-spi-plugin,springboot-docker-compose,springboot-logback,springboot-log4j2,springboot-web-restful,springboot-web-validation,springboot-web-exception,springboot-web-jackson,springboot-web-interceptor,springboot-web-resolver,springboot-web-cors,springboot-web-i18n,springboot-file-upload-local,springboot-file-minio,springboot-file-storage -am package
 ```
 
 
