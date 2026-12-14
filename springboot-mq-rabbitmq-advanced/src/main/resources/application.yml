@@ -1,0 +1,33 @@
+server:
+  port: 8120
+
+spring:
+  application:
+    name: springboot-mq-rabbitmq-advanced
+  rabbitmq:
+    host: localhost
+    port: 5672
+    # 本机默认账号。docker compose 若改了用户，用环境变量覆盖
+    username: ${RABBITMQ_USERNAME:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+    # correlated：每条消息一个 CorrelationData，broker 对这条发布 ack 或 nack
+    publisher-confirm-type: correlated
+    # 配合 mandatory，路由不到任何队列时把消息退回，而不是静默丢弃
+    publisher-returns: true
+    template:
+      mandatory: true
+    cache:
+      channel:
+        size: 25
+    listener:
+      simple:
+        prefetch: 1
+        acknowledge-mode: auto
+        # 监听方法抛异常时不重新入队。有死信交换机的队列会进死信，没有的会被丢弃。
+        # 手动 ack 的方法自己决定 basicAck / basicNack，正常路径不会抛到容器。
+        default-requeue-rejected: false
+        missing-queues-fatal: false
+
+logging:
+  level:
+    com.xiesn.springboot.mq.rabbitmq.advanced: INFO

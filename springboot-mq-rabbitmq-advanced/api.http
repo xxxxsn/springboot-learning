@@ -1,0 +1,104 @@
+### 总览（含插件是否可用）
+GET http://localhost:8120/api/rabbitmq-advanced/overview
+
+### 生产者确认：路由成功，ack=true，随后被消费
+POST http://localhost:8120/api/rabbitmq-advanced/confirm/ack
+Content-Type: application/json
+
+{"body":"ok"}
+
+### 无法路由：confirm 仍是 ack，同时 return NO_ROUTE，没有人消费
+POST http://localhost:8120/api/rabbitmq-advanced/confirm/unroutable
+Content-Type: application/json
+
+{"body":"nowhere"}
+
+### 交换机不存在：ack=false，cause 里是 NOT_FOUND。放在最后手工点，它会关掉 channel
+POST http://localhost:8120/api/rabbitmq-advanced/confirm/missing-exchange
+Content-Type: application/json
+
+{"body":"no-exchange"}
+
+### 消费者处理完再 basicAck
+POST http://localhost:8120/api/rabbitmq-advanced/ack
+Content-Type: application/json
+
+{"body":"ack"}
+
+### 第一次 nack 重新入队，第二次 ack，redelivered=true
+POST http://localhost:8120/api/rabbitmq-advanced/nack-requeue
+Content-Type: application/json
+
+{"body":"retry-once"}
+
+### 拒绝且不重新入队，死信 reason=rejected
+POST http://localhost:8120/api/rabbitmq-advanced/reject
+Content-Type: application/json
+
+{"body":"no"}
+
+### 消息 TTL 到期进死信，reason=expired。elapsedMs 应不小于 delayMs
+POST http://localhost:8120/api/rabbitmq-advanced/dlq/ttl
+Content-Type: application/json
+
+{"delayMs":800,"body":"expire"}
+
+### 队列最多 1 条，第二条把第一条以 maxlen 挤进死信
+POST http://localhost:8120/api/rabbitmq-advanced/dlq/maxlen
+Content-Type: application/json
+
+{"body":"overflow"}
+
+### TTL 延迟：过期后到达业务队列
+POST http://localhost:8120/api/rabbitmq-advanced/delay/ttl
+Content-Type: application/json
+
+{"delayMs":800,"body":"later"}
+
+### 队头阻塞：先 1800ms 再 300ms，短的也要等长的。fastElapsedMs 接近 1800
+POST http://localhost:8120/api/rabbitmq-advanced/delay/ttl-head
+Content-Type: application/json
+
+{"body":"hol"}
+
+### 插件延迟。mandatory 会先看到 NO_ROUTE，到点仍会投递
+POST http://localhost:8120/api/rabbitmq-advanced/delay/plugin
+Content-Type: application/json
+
+{"delayMs":800,"body":"plugin"}
+
+### 插件没有队头阻塞：300ms 比先发的 1800ms 先到
+POST http://localhost:8120/api/rabbitmq-advanced/delay/plugin-contrast
+Content-Type: application/json
+
+{"body":"order"}
+
+### 幂等：同一 bizId 两次，sideEffect=1
+POST http://localhost:8120/api/rabbitmq-advanced/idempotent
+Content-Type: application/json
+
+{"bizId":"order-1","body":"pay"}
+
+### 没落幂等键就重投：sideEffect=2，之后再发一次会被跳过
+POST http://localhost:8120/api/rabbitmq-advanced/idempotent/crash
+Content-Type: application/json
+
+{"bizId":"order-crash","body":"pay"}
+
+### 重试 3 次后进死信。需要 RejectAndDontRequeueRecoverer
+POST http://localhost:8120/api/rabbitmq-advanced/retry
+Content-Type: application/json
+
+{"body":"boom"}
+
+### 重试 3 次后被 ack 丢掉，队列深度 0，没有死信
+POST http://localhost:8120/api/rabbitmq-advanced/retry/drop
+Content-Type: application/json
+
+{"body":"gone"}
+
+### 按业务键回看
+GET http://localhost:8120/api/rabbitmq-advanced/inbox?bizId=order-1
+
+### 清队列和内存幂等表
+POST http://localhost:8120/api/rabbitmq-advanced/admin/purge
