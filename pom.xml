@@ -52,6 +52,8 @@
         <module>springboot-web-resolver</module>
         <module>springboot-web-cors</module>
         <module>springboot-web-i18n</module>
+        <!-- 域 20 · 领域模式与接口治理（420–448） -->
+        <module>springboot-distributed-lock-zk</module>
     </modules>
 
     <properties>

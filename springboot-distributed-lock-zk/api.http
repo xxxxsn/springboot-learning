@@ -1,0 +1,47 @@
+### 总览：嵌入式 ZK、端口 8436、四种配方
+GET http://localhost:8436/api/zk-lock/overview
+
+### 可重入互斥：同一把锁对象第二次也能拿到
+POST http://localhost:8436/api/zk-lock/critical
+Content-Type: application/json
+
+{
+  "kind": "MUTEX",
+  "resource": "order-1001",
+  "holder": "worker-a",
+  "waitMs": 8000,
+  "holdMs": 0,
+  "reenter": true
+}
+
+### 信号量互斥：第一次能拿到，同一对象不能重入
+POST http://localhost:8436/api/zk-lock/critical
+Content-Type: application/json
+
+{
+  "kind": "SEMAPHORE_MUTEX",
+  "resource": "order-1001",
+  "holder": "worker-b",
+  "waitMs": 8000,
+  "holdMs": 0,
+  "reenter": true
+}
+
+### 读锁：可重入，且与写锁共用 /locks/read-write/order-1001
+POST http://localhost:8436/api/zk-lock/critical
+Content-Type: application/json
+
+{
+  "kind": "READ",
+  "resource": "order-1001",
+  "holder": "worker-c",
+  "waitMs": 8000,
+  "holdMs": 0,
+  "reenter": true
+}
+
+### 一次看完重入、互斥、读共享、降级和禁止升级（大约数秒）
+POST http://localhost:8436/api/zk-lock/compare?resource=order-1001
+
+### 资源名含斜杠：code=43600
+POST http://localhost:8436/api/zk-lock/compare?resource=bad/name
