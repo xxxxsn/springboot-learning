@@ -22,5 +22,35 @@ services:
     ports:
       - "6379:6379"
 
+  # RocketMQ 5.3.2，和 rocketmq-spring 2.3.6 带的 rocketmq-client 5.3.2 对齐。
+  # 走 Remoting：NameServer 9876，Broker 10911，VIP 通道 10909。
+  # 不启 Proxy。gRPC 客户端不在 #124/#125 的案例里。
+  rocketmq-namesrv:
+    image: apache/rocketmq:5.3.2
+    profiles: ["rocketmq"]
+    ports:
+      - "9876:9876"
+    environment:
+      JAVA_OPT_EXT: "-Xms256m -Xmx256m -Xmn96m -XX:MaxDirectMemorySize=256m -XX:MetaspaceSize=64m -XX:MaxMetaspaceSize=128m"
+    # 镜像默认入口是 mqbroker，这里改成 NameServer，避免 command 只被追加到原入口后面。
+    entrypoint: ["sh", "mqnamesrv"]
+
+  rocketmq-broker:
+    image: apache/rocketmq:5.3.2
+    profiles: ["rocketmq"]
+    ports:
+      - "10911:10911"
+      - "10909:10909"
+    environment:
+      JAVA_OPT_EXT: "-Xms256m -Xmx256m -Xmn96m -XX:MaxDirectMemorySize=256m -XX:MetaspaceSize=64m -XX:MaxMetaspaceSize=128m"
+      NAMESRV_ADDR: rocketmq-namesrv:9876
+    volumes:
+      - ./rocketmq/broker.conf:/home/rocketmq/broker.conf:ro
+    entrypoint: ["sh", "mqbroker"]
+    command: ["-n", "rocketmq-namesrv:9876", "-c", "/home/rocketmq/broker.conf"]
+    depends_on:
+      - rocketmq-namesrv
+    restart: on-failure
+
 volumes:
   mysql_data:

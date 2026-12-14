@@ -1,0 +1,29 @@
+### 总览
+GET http://localhost:8125/api/rocketmq-advanced/overview
+
+### 并发消费：A 失败一次，B 不用等
+POST http://localhost:8125/api/rocketmq-advanced/retry/concurrent?token=c-demo
+
+### 顺序消费：A 失败会暂停当前队列，B 排在后面
+POST http://localhost:8125/api/rocketmq-advanced/retry/orderly?token=o-demo
+
+### 一直失败，直到进死信。然后过几秒再查
+POST http://localhost:8125/api/rocketmq-advanced/dlq/send?token=dlq-demo
+
+### 查看 %DLQ%rmq125-dlq-group
+GET http://localhost:8125/api/rocketmq-advanced/dlq?waitMillis=8000
+
+### 把这条死信重放到业务 Topic
+POST http://localhost:8125/api/rocketmq-advanced/dlq/replay?token=dlq-demo
+
+### 发一条带轨迹的消息
+POST http://localhost:8125/api/rocketmq-advanced/trace/send?token=trace-demo
+
+### 用上一步返回的 msgId、offsetMsgId 查轨迹
+GET http://localhost:8125/api/rocketmq-advanced/trace?msgId=替换&offsetMsgId=替换
+
+### 同一业务键发两次。第二次只确认，不重复执行
+POST http://localhost:8125/api/rocketmq-advanced/idempotent?token=idem-demo
+
+### 尝试日志
+GET http://localhost:8125/api/rocketmq-advanced/attempts?caseId=retry-concurrent&token=c-demo
