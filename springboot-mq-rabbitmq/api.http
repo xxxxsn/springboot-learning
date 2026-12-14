@@ -1,0 +1,95 @@
+### 总览
+GET http://localhost:8119/api/rabbitmq/overview
+
+### 简单模式：默认交换机，routing key = 队列名
+POST http://localhost:8119/api/rabbitmq/simple
+Content-Type: application/json
+
+{"body":"你好"}
+
+### 工作队列：6 条消息，两个竞争消费者
+POST http://localhost:8119/api/rabbitmq/work
+Content-Type: application/json
+
+{"body":"task","count":6,"costMs":0}
+
+### 工作队列：把其中的处理拖慢，看 consumerCounts 是否还分开
+POST http://localhost:8119/api/rabbitmq/work
+Content-Type: application/json
+
+{"body":"slow","count":4,"costMs":200}
+
+### 发布订阅：邮件队列和短信队列各一份
+POST http://localhost:8119/api/rabbitmq/fanout
+Content-Type: application/json
+
+{"body":"broadcast"}
+
+### 路由：order 进入订单队列和审计队列
+POST http://localhost:8119/api/rabbitmq/direct
+Content-Type: application/json
+
+{"body":"created","routingKey":"order"}
+
+### 路由：pay 进入支付队列和审计队列
+POST http://localhost:8119/api/rabbitmq/direct
+Content-Type: application/json
+
+{"body":"paid","routingKey":"pay"}
+
+### 路由：没有绑定的 key 被丢弃，consumed 为空，matched 仍为 true
+POST http://localhost:8119/api/rabbitmq/direct
+Content-Type: application/json
+
+{"body":"stock","routingKey":"stock"}
+
+### 主题：order.created 命中 order.# 和 #
+POST http://localhost:8119/api/rabbitmq/topic
+Content-Type: application/json
+
+{"routingKey":"order.created"}
+
+### 主题：order.pay.success 同时命中三条绑定
+POST http://localhost:8119/api/rabbitmq/topic
+Content-Type: application/json
+
+{"routingKey":"order.pay.success"}
+
+### 主题：pay.success 只有两个词，不满足 *.pay.*
+POST http://localhost:8119/api/rabbitmq/topic
+Content-Type: application/json
+
+{"routingKey":"pay.success"}
+
+### 主题：对不上 order 和 pay 的 key 只进全量队列
+POST http://localhost:8119/api/rabbitmq/topic
+Content-Type: application/json
+
+{"routingKey":"stock.updated"}
+
+### 头交换机：format=pdf 且 type=report，all 和 any 都收到
+POST http://localhost:8119/api/rabbitmq/headers
+Content-Type: application/json
+
+{"body":"report","format":"pdf","type":"report"}
+
+### 头交换机：只有 format 对上，只进 any
+POST http://localhost:8119/api/rabbitmq/headers
+Content-Type: application/json
+
+{"format":"pdf","type":"csv"}
+
+### 头交换机：两个头都不对，消息被丢弃
+POST http://localhost:8119/api/rabbitmq/headers
+Content-Type: application/json
+
+{"format":"txt","type":"log"}
+
+### 按批次回看账本（把上一次响应里的 batchId 填进来）
+GET http://localhost:8119/api/rabbitmq/inbox?batchId=
+
+### 只清内存账本
+DELETE http://localhost:8119/api/rabbitmq/inbox
+
+### 清队列里残留的消息，并清账本
+POST http://localhost:8119/api/rabbitmq/admin/purge

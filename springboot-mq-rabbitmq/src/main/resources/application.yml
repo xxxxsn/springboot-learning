@@ -1,0 +1,25 @@
+server:
+  port: 8119
+
+spring:
+  application:
+    name: springboot-mq-rabbitmq
+  rabbitmq:
+    host: localhost
+    port: 5672
+    # 本机默认账号。docker compose 若改了用户，用环境变量覆盖
+    username: ${RABBITMQ_USERNAME:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+    listener:
+      simple:
+        # 工作队列要演示公平分发：每个消费者最多持有 1 条未确认消息
+        prefetch: 1
+        # 队列由本模块声明；broker 晚几秒就绪时不要让监听器启动失败
+        missing-queues-fatal: false
+        acknowledge-mode: auto
+        # 消费方法抛异常时不重新入队，避免演示消息死循环；本模块正常路径会成功确认
+        default-requeue-rejected: false
+
+logging:
+  level:
+    com.xiesn.springboot.mq.rabbitmq: INFO
