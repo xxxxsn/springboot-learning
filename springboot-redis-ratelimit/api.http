@@ -1,0 +1,37 @@
+### 总览
+GET http://localhost:8097/api/ratelimit/overview
+
+### 固定窗口：同一用户 60 秒 3 次，第 4 次 429
+GET http://localhost:8097/api/ratelimit/fixed
+X-User-Id: alice
+
+### 查询串不会拆出新额度
+GET http://localhost:8097/api/ratelimit/fixed?t=1
+X-User-Id: alice
+
+### 另一个用户各自计数
+GET http://localhost:8097/api/ratelimit/fixed
+X-User-Id: bob
+
+### 滑动窗口：10 秒 3 次
+GET http://localhost:8097/api/ratelimit/sliding
+X-User-Id: alice
+
+### 令牌桶：容量 3，大约每 10 秒补满
+GET http://localhost:8097/api/ratelimit/token
+X-User-Id: alice
+
+### 按 IP：换用户头不能绕过，60 秒 2 次
+GET http://localhost:8097/api/ratelimit/by-ip
+X-User-Id: carol
+
+### 类注解：60 秒 2 次
+GET http://localhost:8097/api/ratelimit/typed
+X-User-Id: dave
+
+### 方法注解把额度放大到 5 次
+GET http://localhost:8097/api/ratelimit/typed/loose
+X-User-Id: dave
+
+### 真正执行过的次数（被 429 拦住的不加）
+GET http://localhost:8097/api/ratelimit/stats

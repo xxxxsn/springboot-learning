@@ -1,0 +1,21 @@
+server:
+  port: 8097
+
+spring:
+  application:
+    name: springboot-redis-ratelimit
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      timeout: 2s
+      connect-timeout: 2s
+
+learning:
+  ratelimit:
+    enabled: true
+    key-prefix: rl
+
+logging:
+  level:
+    com.xiesn.springboot.redis.ratelimit: INFO
