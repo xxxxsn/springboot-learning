@@ -45,6 +45,7 @@
 | 29 | `springboot-web-cors` | 8029 | 全局白名单、`@CrossOrigin` 并集、预检与凭证 |
 | 31 | `springboot-web-i18n` | 8031 | 错误码返回 i18n key，MessageSource 对照 |
 | 68 | `springboot-db-lock` | 8068 | 悲观锁 / 乐观锁 / 条件更新扣库存，两行交叉死锁 |
+| 95 | `springboot-redis-lua` | 8095 | Lua 原子扣库存、CAS、双 key 转账，EVALSHA 失效回退 |
 
 其余仍以本清单为索引；域 01 其它模块目前多为工程骨架。
 

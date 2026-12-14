@@ -1,0 +1,68 @@
+### 总览（含 fallbackCount、key 前缀）
+GET http://localhost:8095/api/redis-lua/overview
+
+### 设置库存
+POST http://localhost:8095/api/redis-lua/stocks/phone?stock=10
+
+### 原子扣 1
+POST http://localhost:8095/api/redis-lua/stocks/phone/deduct
+Content-Type: application/json
+
+{"qty":1,"atomic":true}
+
+### 库存不足，业务码 9501，data.stockAfter 仍是当前值
+POST http://localhost:8095/api/redis-lua/stocks/phone/deduct
+Content-Type: application/json
+
+{"qty":100}
+
+### 非原子并发：8 个线程对齐后覆盖写，oversold=true
+POST http://localhost:8095/api/redis-lua/stocks/phone/concurrent
+Content-Type: application/json
+
+{"threads":8,"initialStock":8,"atomic":false}
+
+### Lua 并发：不超卖
+POST http://localhost:8095/api/redis-lua/stocks/phone/concurrent
+Content-Type: application/json
+
+{"threads":12,"initialStock":10,"atomic":true}
+
+### 准备 CAS 的当前值
+POST http://localhost:8095/api/redis-lua/cas/flag
+Content-Type: application/json
+
+{"value":"v0"}
+
+### 旧值不对，业务码 9504
+POST http://localhost:8095/api/redis-lua/cas/flag/swap
+Content-Type: application/json
+
+{"expected":"nope","updated":"v1"}
+
+### 旧值匹配
+POST http://localhost:8095/api/redis-lua/cas/flag/swap
+Content-Type: application/json
+
+{"expected":"v0","updated":"v1"}
+
+### 两个账户
+POST http://localhost:8095/api/redis-lua/accounts/alice?balance=10
+
+###
+POST http://localhost:8095/api/redis-lua/accounts/bob?balance=0
+
+### 转账
+POST http://localhost:8095/api/redis-lua/transfer
+Content-Type: application/json
+
+{"from":"alice","to":"bob","amount":3}
+
+### 并发转账，sumConserved 应为 true
+POST http://localhost:8095/api/redis-lua/transfer/concurrent
+Content-Type: application/json
+
+{"from":"alice","to":"bob","threads":15,"fromBalance":10,"toBalance":0,"amount":1}
+
+### 清掉这台 Redis 上的全部脚本缓存。下一次扣减日志里会看到 NOSCRIPT 然后 EVAL
+POST http://localhost:8095/api/redis-lua/scripts/flush

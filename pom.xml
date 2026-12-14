@@ -54,6 +54,8 @@
         <module>springboot-web-i18n</module>
         <!-- 域 03 · 数据访问与事务 -->
         <module>springboot-db-lock</module>
+        <!-- 域 04 · 缓存与 Redis -->
+        <module>springboot-redis-lua</module>
     </modules>
 
     <properties>
