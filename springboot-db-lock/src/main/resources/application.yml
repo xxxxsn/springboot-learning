@@ -1,0 +1,31 @@
+server:
+  port: 8068
+
+spring:
+  application:
+    name: springboot-db-lock
+  datasource:
+    # 内存库。DB_CLOSE_DELAY=-1：最后一个连接归还连接池时不要把库丢掉，否则下一请求会看到空库。
+    # LOCK_TIMEOUT：行锁等不下去时 3 秒失败，避免死锁检测没生效时测试一直挂着。
+    url: jdbc:h2:mem:dblock;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;LOCK_TIMEOUT=3000
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+    hikari:
+      # 并发扣减每个事务占一条连接。留出余量，别在屏障把事务撑开时把池耗尽。
+      maximum-pool-size: 20
+      connection-timeout: 5000
+  sql:
+    init:
+      mode: always
+
+demo:
+  db-lock:
+    # 单次不安全扣减在读和写之间停一下，方便两个手动请求撞上同一窗口。测试会自己插屏障，不依赖这里。
+    unsafe-pause-millis: 200
+    # 死锁演示：拿到第一行之后最多等对端这么久。应大于数据库发现死锁的时间，小于事务超时。
+    deadlock-peer-wait-millis: 4000
+
+logging:
+  level:
+    com.xiesn.springboot.dblock: INFO

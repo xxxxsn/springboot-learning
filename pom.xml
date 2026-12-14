@@ -52,6 +52,8 @@
         <module>springboot-web-resolver</module>
         <module>springboot-web-cors</module>
         <module>springboot-web-i18n</module>
+        <!-- 域 03 · 数据访问与事务 -->
+        <module>springboot-db-lock</module>
     </modules>
 
     <properties>

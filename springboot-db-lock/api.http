@@ -1,0 +1,53 @@
+### 总览
+GET http://localhost:8068/api/db-lock/overview
+
+### 当前库存
+GET http://localhost:8068/api/db-lock/stocks
+
+### 把 2 号商品重置为 10
+POST http://localhost:8068/api/db-lock/stocks/2/reset?stock=10
+
+### 单次乐观锁扣 1
+POST http://localhost:8068/api/db-lock/stocks/2/deduct
+Content-Type: application/json
+
+{"mode":"optimistic","qty":1}
+
+### 库存不足（业务码 6801，data 里仍有当前库存）
+POST http://localhost:8068/api/db-lock/stocks/2/deduct
+Content-Type: application/json
+
+{"mode":"pessimistic","qty":1000}
+
+### 不安全并发：8 个线程对齐后都写绝对值，oversold=true，finalStock 只少 1
+POST http://localhost:8068/api/db-lock/stocks/2/concurrent
+Content-Type: application/json
+
+{"mode":"unsafe","threads":8,"qty":1,"initialStock":8}
+
+### 乐观锁只试一次：同一版本只有 1 个成功，库存剩着，但不为负
+POST http://localhost:8068/api/db-lock/stocks/2/concurrent
+Content-Type: application/json
+
+{"mode":"optimistic","threads":8,"qty":1,"initialStock":10}
+
+### 乐观锁冲突后重试：成功次数等于库存
+POST http://localhost:8068/api/db-lock/stocks/2/concurrent
+Content-Type: application/json
+
+{"mode":"optimistic-retry","threads":12,"qty":1,"initialStock":10}
+
+### 条件更新：不超卖
+POST http://localhost:8068/api/db-lock/stocks/2/concurrent
+Content-Type: application/json
+
+{"mode":"conditional","threads":12,"qty":1,"initialStock":10}
+
+### 悲观锁：holdMillis 把临界区撑开，maxOverlap 应为 1
+POST http://localhost:8068/api/db-lock/stocks/2/concurrent
+Content-Type: application/json
+
+{"mode":"pessimistic","threads":8,"qty":1,"initialStock":8,"holdMillis":30}
+
+### 死锁：left/right 之一为 DEADLOCK，另一侧多为 SUCCESS
+POST http://localhost:8068/api/db-lock/deadlock
