@@ -52,6 +52,10 @@
         <module>springboot-web-resolver</module>
         <module>springboot-web-cors</module>
         <module>springboot-web-i18n</module>
+        <!-- 域 09 · 文件（165–167）；#168 及之后不在本次范围 -->
+        <module>springboot-file-upload-local</module>
+        <module>springboot-file-minio</module>
+        <module>springboot-file-storage</module>
     </modules>
 
     <properties>
@@ -67,6 +71,10 @@
         <hutool.version>5.8.35</hutool.version>
         <guava.version>33.4.0-jre</guava.version>
         <jasypt-spring-boot.version>4.0.4</jasypt-spring-boot.version>
+        <!-- 官方当前版本：minio-java 9.0.4 README；x-file-storage-spring 2.3.0；s3proxy 4.3.0 wiki -->
+        <minio.version>9.0.4</minio.version>
+        <s3proxy.version>4.3.0</s3proxy.version>
+        <x-file-storage.version>2.3.0</x-file-storage.version>
     </properties>
 
     <dependencyManagement>
@@ -104,6 +112,21 @@
                 <groupId>com.github.ulisesbocchio</groupId>
                 <artifactId>jasypt-spring-boot-starter</artifactId>
                 <version>${jasypt-spring-boot.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.minio</groupId>
+                <artifactId>minio</artifactId>
+                <version>${minio.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.gaul</groupId>
+                <artifactId>s3proxy</artifactId>
+                <version>${s3proxy.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.dromara.x-file-storage</groupId>
+                <artifactId>x-file-storage-spring</artifactId>
+                <version>${x-file-storage.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>

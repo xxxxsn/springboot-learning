@@ -1,0 +1,33 @@
+server:
+  port: 8165
+  # 连接器这一层默认只有 2MB。不调大的话，业务上限还没生效，Tomcat 就先把请求掐掉了。
+  tomcat:
+    max-http-form-post-size: 8MB
+
+spring:
+  application:
+    name: springboot-file-upload-local
+  servlet:
+    multipart:
+      # 第二层：Multipart 解析器。比业务上限略大，方便区分「容器拒绝」和「业务拒绝」。
+      max-file-size: 6MB
+      max-request-size: 6MB
+
+demo:
+  file:
+    # 相对进程工作目录。spring-boot:run 在模块目录执行时，文件落在模块下 data/。
+    storage-dir: data/file-upload
+    # 第三层：业务上限。超限时请求已经进入 Controller，返回 16503。
+    max-file-bytes: 5242880
+    max-chunk-bytes: 1048576
+    allowed-extensions:
+      - txt
+      - png
+      - jpg
+      - jpeg
+      - pdf
+      - zip
+
+logging:
+  level:
+    com.xiesn.springboot.file.upload: INFO

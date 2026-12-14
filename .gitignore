@@ -48,3 +48,8 @@ build/
 
 .tmp-jasypt-lib/
 
+# 文件案例运行时落盘（教学目录，不入库）
+data/file-upload/
+data/file-storage/
+data/s3proxy/
+

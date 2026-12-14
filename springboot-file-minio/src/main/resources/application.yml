@@ -1,0 +1,24 @@
+server:
+  port: 8166
+
+spring:
+  application:
+    name: springboot-file-minio
+
+demo:
+  minio:
+    # embedded：进程内 S3Proxy，不需要 Docker。remote：连接下面的 endpoint（见 docker compose profile minio）。
+    mode: embedded
+    access-key: local-identity
+    secret-key: local-credential
+    bucket: learning-demo
+    region: us-east-1
+    endpoint: http://127.0.0.1:9000
+    # 预签名默认有效期。接口仍可单独指定，范围 1 秒到 7 天，与 MinIO Java SDK 的 expiry 上限一致。
+    presign-expiry-seconds: 600
+
+logging:
+  level:
+    com.xiesn.springboot.file.minio: INFO
+    org.gaul.s3proxy: WARN
+    org.eclipse.jetty: WARN
