@@ -45,6 +45,7 @@
 | 29 | `springboot-web-cors` | 8029 | 全局白名单、`@CrossOrigin` 并集、预检与凭证 |
 | 31 | `springboot-web-i18n` | 8031 | 错误码返回 i18n key，MessageSource 对照 |
 | 97 | `springboot-redis-ratelimit` | 8097 | Redis 固定窗口、滑动窗口、令牌桶 |
+| 163 | `springboot-web-repeatsubmit` | 8163 | 短间隔防连点；幂等键交还第一次的结果 |
 
 其余仍以本清单为索引；域 01 其它模块目前多为工程骨架。
 

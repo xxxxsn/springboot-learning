@@ -1,0 +1,10 @@
+server:
+  port: 8163
+
+spring:
+  application:
+    name: springboot-web-repeatsubmit
+
+logging:
+  level:
+    com.xiesn.springboot.web.repeatsubmit: INFO
