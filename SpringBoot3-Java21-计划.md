@@ -20,7 +20,7 @@
 | **对照选型** | 看第五节选型表 + 模块「推荐度」列，打开对照模块对比 |
 | **当培训材料** | 附录 A/B/C 有建议顺序、竖切里程碑、综合项目（可忽略） |
 
-### 已落地代码（截至 2026-11-24）
+### 已落地代码（截至 2026-12-14）
 
 | # | 模块 | 端口 | 说明 |
 |---|---|---|---|
@@ -44,6 +44,8 @@
 | 28 | `springboot-web-resolver` | 8028 | `@CurrentUser` 参数解析、`@ApiResult` 返回值包装 |
 | 29 | `springboot-web-cors` | 8029 | 全局白名单、`@CrossOrigin` 并集、预检与凭证 |
 | 31 | `springboot-web-i18n` | 8031 | 错误码返回 i18n key，MessageSource 对照 |
+| 124 | `springboot-mq-rocketmq` | 8124 | RocketMQ 5：三种发送、过滤、顺序、定时、批量、广播、事务 |
+| 125 | `springboot-mq-rocketmq-advanced` | 8125 | 重试、死信、轨迹、内存幂等 |
 
 其余仍以本清单为索引；域 01 其它模块目前多为工程骨架。
 

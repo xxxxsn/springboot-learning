@@ -1,0 +1,22 @@
+server:
+  port: 8124
+
+spring:
+  application:
+    name: springboot-mq-rocketmq
+
+# Remoting 客户端。NameServer 默认对齐 docker profile / 本机 9876。
+rocketmq:
+  name-server: ${ROCKETMQ_NAMESRV:127.0.0.1:9876}
+  producer:
+    group: rmq124-producer
+    send-message-timeout: 5000
+    retry-times-when-send-failed: 2
+    retry-times-when-send-async-failed: 2
+    # 轨迹放到 #125。这里关掉，避免和「普通发送」混在一起。
+    enable-msg-trace: false
+
+logging:
+  level:
+    com.xiesn.springboot.mq.rocketmq: INFO
+    org.apache.rocketmq: WARN

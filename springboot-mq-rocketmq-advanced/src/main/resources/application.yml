@@ -1,0 +1,22 @@
+server:
+  port: 8125
+
+spring:
+  application:
+    name: springboot-mq-rocketmq-advanced
+
+rocketmq:
+  name-server: ${ROCKETMQ_NAMESRV:127.0.0.1:9876}
+  producer:
+    group: rmq125-producer
+    send-message-timeout: 5000
+    retry-times-when-send-failed: 2
+    retry-times-when-send-async-failed: 2
+    # 异步把 Pub 轨迹发到 RMQ_SYS_TRACE_TOPIC。关掉就查不到发送轨迹。
+    enable-msg-trace: true
+    customized-trace-topic: RMQ_SYS_TRACE_TOPIC
+
+logging:
+  level:
+    com.xiesn.springboot.mq.rocketmq.advanced: INFO
+    org.apache.rocketmq: WARN
