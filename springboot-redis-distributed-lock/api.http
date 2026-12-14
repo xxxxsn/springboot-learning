@@ -1,0 +1,23 @@
+### 总览
+GET http://localhost:8096/api/redis-lock/overview
+
+### 四线程抢同一把锁，maxOverlap 应为 1
+POST http://localhost:8096/api/redis-lock/concurrent
+Content-Type: application/json
+
+{"key":"order","threads":4,"waitMillis":2000,"leaseMillis":5000,"watchdog":false,"holdMillis":30}
+
+### 打开看门狗。临界区只有 30ms，续期日志不一定来得及打；要看续期把租约拉过原租约，跑测试 watchdog_shouldRefreshTtl
+POST http://localhost:8096/api/redis-lock/concurrent
+Content-Type: application/json
+
+{"key":"order-dog","threads":2,"waitMillis":2000,"leaseMillis":1000,"watchdog":true,"holdMillis":200}
+
+### 注解：name 会拼进 SpEL。返回里的 reentry 应为 held:sku-1
+POST http://localhost:8096/api/redis-lock/annotated?name=sku-1&holdMillis=0
+
+### 错误令牌不能删锁。wrongUnlock=NOT_OWNER，tokenUnchanged=true。请求结束时持有线程会自己解锁
+POST http://localhost:8096/api/redis-lock/mismatch?key=pay
+
+### 查看一把锁。没有人持有时 exists=false，pttlMillis=-2
+GET http://localhost:8096/api/redis-lock/inspect?key=pay

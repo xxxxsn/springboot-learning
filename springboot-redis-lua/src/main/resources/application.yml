@@ -1,0 +1,21 @@
+server:
+  port: 8095
+
+spring:
+  application:
+    name: springboot-redis-lua
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      timeout: 2s
+      connect-timeout: 2s
+
+learning:
+  redis-lua:
+    # {demo} 是哈希标签。单机不会用它分槽，但两个 key 的脚本拷到 Cluster 时必须落在同一槽。
+    key-prefix: "learning:lua:{demo}:"
+
+logging:
+  level:
+    com.xiesn.springboot.redis.lua: INFO

@@ -52,6 +52,11 @@
         <module>springboot-web-resolver</module>
         <module>springboot-web-cors</module>
         <module>springboot-web-i18n</module>
+        <!-- 域 03 · 数据访问与事务 -->
+        <module>springboot-db-lock</module>
+        <!-- 域 04 · 缓存与 Redis -->
+        <module>springboot-redis-lua</module>
+        <module>springboot-redis-distributed-lock</module>
     </modules>
 
     <properties>

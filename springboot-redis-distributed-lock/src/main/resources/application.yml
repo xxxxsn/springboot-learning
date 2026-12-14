@@ -1,0 +1,21 @@
+server:
+  port: 8096
+
+spring:
+  application:
+    name: springboot-redis-distributed-lock
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      timeout: 2s
+      connect-timeout: 2s
+
+learning:
+  dlock:
+    # 和 #95 一样带哈希标签，只是本模块的锁是单 key，标签是为了和别的演示 key 隔开。
+    key-prefix: "learning:dlock:{demo}:"
+
+logging:
+  level:
+    com.xiesn.springboot.redis.dlock: INFO
