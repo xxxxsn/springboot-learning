@@ -1,0 +1,56 @@
+### 总览
+GET http://localhost:8163/api/repeat/overview
+
+### 下单：同一用户 2 秒内第二下会 409。换 sku 也拦，防重不看请求体
+POST http://localhost:8163/api/repeat/orders
+Content-Type: application/json
+X-User-Id: alice
+
+{"sku":"book"}
+
+### 立刻再点一次
+POST http://localhost:8163/api/repeat/orders
+Content-Type: application/json
+X-User-Id: alice
+
+{"sku":"pen"}
+
+### 另一用户不受影响
+POST http://localhost:8163/api/repeat/orders
+Content-Type: application/json
+X-User-Id: bob
+
+{"sku":"book"}
+
+### 订单被拦住时，评论是另一条路径
+POST http://localhost:8163/api/repeat/comments
+X-User-Id: alice
+
+### 支付：缺幂等键是 400
+POST http://localhost:8163/api/repeat/payments
+Content-Type: application/json
+X-User-Id: alice
+
+{"amount":10}
+
+### 第一次扣款
+POST http://localhost:8163/api/repeat/payments
+Content-Type: application/json
+X-User-Id: alice
+Idempotency-Key: pay-key-01
+
+{"amount":10}
+
+### 同一键再送，金额改成 99 也仍返回 10，响应头 Idempotent-Replayed: true
+POST http://localhost:8163/api/repeat/payments
+Content-Type: application/json
+X-User-Id: alice
+Idempotency-Key: pay-key-01
+
+{"amount":99}
+
+### 没有注解，连点都会加计数
+POST http://localhost:8163/api/repeat/plain
+
+### 真正执行过的次数
+GET http://localhost:8163/api/repeat/stats
